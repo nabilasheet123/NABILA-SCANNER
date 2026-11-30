@@ -81,10 +81,27 @@ h1 {
 .judulGambar {
   font-size: 20px;
   font-weight: bold;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
 }
 
-#previewDesain {
+.itemGambar {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #eee;
+}
+
+.itemGambar:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.labelGambar {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.itemGambar img {
   display: block;
   width: 100%;
   max-height: 500px;
@@ -159,17 +176,10 @@ h1 {
      ===================================================== -->
 
 <div id="gambarDesain">
-
   <div class="judulGambar">
     🖼️ DESAIN FINAL
   </div>
-
-  <img
-    id="previewDesain"
-    src=""
-    alt="Desain Final"
-  >
-
+  <div id="daftarGambar"></div>
 </div>
 
 
@@ -187,7 +197,7 @@ h1 {
    ===================================================== */
 
 const API_URL =
-  "https://script.google.com/macros/s/AKfycbwWmsKMVOWeoo2wJaAplOeIDi4HdpRJ0m0TDg0Q-ggAX3g72xGcwuTfugmHOO7akjcR/exec";
+  "https://script.google.com/macros/s/AKfycbw-Cyd3f9BCKOnLcaB6-ZmNFUvFGw8kpArMhnfvneFkHY-Gd1cmK1_uJSucdLG3aocPFw/exec";
 
 
 /* =====================================================
@@ -205,31 +215,65 @@ let sedangMemproses = false;
    TAMPILKAN GAMBAR
    ===================================================== */
 
-function tampilkanGambarDesain(url) {
+
+function tampilkanGambarDesain(daftar) {
 
   const kotak =
     document.getElementById("gambarDesain");
 
-  const gambar =
-    document.getElementById("previewDesain");
+  const wadah =
+    document.getElementById("daftarGambar");
 
+  wadah.innerHTML = "";
 
-  if (!url) {
-
-    kotak.style.display = "none";
-
-    gambar.src = "";
-
-    return;
-
+  if (!Array.isArray(daftar)) {
+    daftar = daftar ? [{ gambar: daftar }] : [];
   }
 
+  if (daftar.length === 0) {
+    kotak.style.display = "none";
+    return;
+  }
 
-  gambar.src = url;
+  daftar.forEach(function(item, index) {
 
-  kotak.style.display = "block";
+    if (!item.gambar) return;
+
+    const kartu =
+      document.createElement("div");
+
+    kartu.className = "itemGambar";
+
+    const label =
+      document.createElement("div");
+
+    label.className = "labelGambar";
+
+    label.textContent =
+      "Gambar " + (index + 1);
+
+    const img =
+      document.createElement("img");
+
+    img.src = item.gambar;
+
+    img.alt =
+      "Desain Final " + (index + 1);
+
+    kartu.appendChild(label);
+    kartu.appendChild(img);
+
+    wadah.appendChild(kartu);
+
+  });
+
+  kotak.style.display =
+    wadah.children.length > 0
+      ? "block"
+      : "none";
 
 }
+
 
 
 /* =====================================================
@@ -629,10 +673,8 @@ function cekPesanan(nomor) {
            ============================================= */
 
         tampilkanGambarDesain(
-
-          data.gambar || ""
-
-        );
+  data.gambarList || data.gambar || ""
+);
 
 
         /* =============================================
